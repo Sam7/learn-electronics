@@ -1,0 +1,9 @@
+# E-004 — Curriculum stress test
+
+Do not assume the proposed 105 lessons are ideal. Assign three bounded perspectives (may be one capable agent sequentially): electronics educator, electrical engineer/physics, beginner/accessibility. Lead integrates conclusions; independent reviewer assesses the revised plan and evidence.
+
+Deliverables: revised stage map with prerequisite graph (no cycles), per-stage outcomes and gate tasks, misconceptions inventory, activity-type balance, required parts/models/analysis mode per stage, difficulty and time range, mapping to MVP/next release, test strategy, questions needing human decision. Identify lessons that are redundant, too advanced too early or require a simulator capability not ready. Make sure power and units are introduced when necessary, meter safety and polarity are correct, learner practices schematic-to-breadboard translation, distinction between conventional current and electron flow is explicit, and digital thresholds/time depend on real devices. Revisit whether an intermediate stage is required before transistor amplifiers. Do not introduce mains.
+
+Sample gate criteria should be independently solved with model assumptions. Assess prediction, debugging and transfer, not memorization or exact coordinates. For at least six sample lessons, write intended solution, alternate solution, starter failure, plausible misconception and test assertions. Validate electrical numbers against independent calculations and ngspice once available. No large-scale lesson generation yet.
+
+Acceptance: every gate maps to actual prerequisites and engine capabilities; high-risk physics claims have a source or marked uncertainty; reviewer can identify clear learning outcomes; a first complete stage is selected and justified. If a genuine uncertainty remains, flag it and proceed with the safe subset rather than polishing a speculative curriculum forever.

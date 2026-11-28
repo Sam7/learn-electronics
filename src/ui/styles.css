@@ -1,0 +1,7 @@
+:root { font-family: system-ui, sans-serif; color: #25342e; background: #f6f3eb; line-height: 1.6; }
+body { margin: 0; }
+.seed-shell { max-width: 46rem; padding: clamp(1.5rem, 5vw, 5rem); margin: auto; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: #526e60; font-weight: 650; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.12; font-weight: 500; }
+section { margin-top: 3rem; border-top: 1px solid #a4aea4; padding-top: 1rem; }
+h2 { font-size: 1.2rem; }

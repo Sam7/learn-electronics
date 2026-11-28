@@ -1,0 +1,80 @@
+{
+  "status": "illustrative-not-runtime-schema",
+  "id": "S07L02",
+  "objective": "Use a momentary switch to control an LED safely",
+  "prerequisites": [
+    "S04L08",
+    "S07L01"
+  ],
+  "roles": {
+    "button": "learner-selected pushbutton",
+    "indicator": "learner-selected LED"
+  },
+  "starter": {
+    "description": "5 V supply, LED and resistor available; missing switched connection",
+    "expectedPass": false
+  },
+  "activities": [
+    {
+      "kind": "predict",
+      "prompt": "What happens to LED current when the button is released?"
+    },
+    {
+      "kind": "build",
+      "prompt": "Build a circuit that meets both switch-state requirements."
+    },
+    {
+      "kind": "explain",
+      "prompt": "Why is the current different between the two states?"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "released",
+      "switch": {
+        "role": "button",
+        "state": "open"
+      },
+      "assertions": [
+        {
+          "quantity": "forwardCurrentA",
+          "role": "indicator",
+          "min": 0,
+          "max": 0.0001
+        }
+      ]
+    },
+    {
+      "name": "pressed",
+      "switch": {
+        "role": "button",
+        "state": "closed"
+      },
+      "assertions": [
+        {
+          "quantity": "forwardCurrentA",
+          "role": "indicator",
+          "min": 0.005,
+          "max": 0.015
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "validSimulation",
+    "noInvalidSourceShort",
+    "withinModelRatings"
+  ],
+  "hints": [
+    "Trace a complete path.",
+    "The pushbutton must control the LED branch.",
+    "Use a current-limiting resistor."
+  ],
+  "testCases": [
+    "starter fails",
+    "valid solution passes",
+    "alternate placement and resistor order pass",
+    "short, no switch, reversed LED and excessive current fail"
+  ],
+  "notes": "All values SI; verify on actual part models before release. This example intentionally lacks runtime IDs and geometry."
+}
