@@ -19,7 +19,7 @@ Last updated: 2026-11-29. E-001 through E-006 are completed and independently re
 | E-013 | TODO | Await transient. |
 | E-014 | TODO | Await digital. |
 | E-015 | TODO | Await release readiness. |
-| E-016 | TODO | After five completed tasks. |
+| E-016 | DONE | [Receipt](receipts/E-016.md): audited E-001–E-006; retained reviews, test-first and bounded repair gates; aligned Codex authorization for autonomous reversible decisions and routine reviewed pushes; kept OpenCode push restriction scoped; no new mechanical guard justified. Independent PASS after one documentation repair. |
 
 ## Current uncertainties
 

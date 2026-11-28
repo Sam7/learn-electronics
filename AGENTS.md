@@ -10,7 +10,7 @@ Deliver Electronics Steps as a coherent product. Read `README.md`, `docs/archite
 - Test-first for behavioural changes. Demonstrate a meaningful failing test, implement the smallest solution, refactor with green tests. Never weaken expected results, delete inconvenient tests, or pretend a command ran.
 - Every completed task requires a fresh, independent `reviewer` subagent (or actual human reviewer if unavailable). Review the final diff, architecture, tests and acceptance evidence. The implementer cannot self-certify. Record findings and verdict in a task receipt.
 - Run relevant checks during development, then `npm run check` before declaring completion. Update architecture/catalog/ADRs only when their truth changes; update progress and receipt every task. No invented progress.
-- Keep changes scoped. At most two repair rounds after the first review; unresolved blockers remain blocked and are reported. Do not turn suggestions or metrics warnings into endless refactoring. No silent scope expansion, publishing, pushing or destructive actions.
+- Keep changes scoped. At most two repair rounds after the first review; unresolved blockers remain blocked and are reported. Do not turn suggestions or metrics warnings into endless refactoring. Routine reviewed task commits and pushes to configured `origin` are authorized by the user and expected. Do not silently expand scope, publish/release, or perform destructive actions.
 
 ## Task loop
 

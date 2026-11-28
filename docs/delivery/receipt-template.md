@@ -24,6 +24,7 @@ Remaining blockers / follow-up:
 ## Cost and handoff
 
 Model(s), time and actual cost/tokens if available (otherwise unknown):
+Commit and push outcome (report the final SHA and remote verification in the handoff; record here only if updating the receipt after task commit):
 Next unblocked task:
 
 Do not copy this as a fabricated record. Create one receipt per completed or blocked task; include actual outputs summarized with paths, and keep evidence concise. Review cannot be proven solely by self-written text.

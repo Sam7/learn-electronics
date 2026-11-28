@@ -8,9 +8,9 @@ Every completed task gets one independent reviewer, including docs. Scale all ot
 |---|---|---|
 | Small | copy correction, targeted CSS, typo | inspect reuse and scope, relevant checks, short independent review, receipt |
 | Standard | new activity, bug fix, UI interaction | brief intent, red/green/refactor, affected integration tests, full check, independent review |
-| High | domain contracts, solver/model correctness, persistence format, dependency boundary, curriculum gate | design before code, architect/domain specialist, independent oracle tests, ADR if necessary, human decision for material trade-offs, review |
+| High | domain contracts, solver/model correctness, persistence format, dependency boundary, curriculum gate | design before code, architect/domain specialist, independent oracle tests, ADR if necessary, lead decision after independent review; escalate only material product-scope changes, irreversible release choices, or unresolved safety/accuracy trade-offs |
 
-Task receipt is one compact record, not parallel design paperwork. Design notes belong in canonical docs. Work in small coherent slices; if a diff cannot be reviewed in one pass, split by capability. Do not introduce new feature dependencies to simplify an unrelated task. No pushing/publishing/destructive Git or changes outside repo without approval.
+Task receipt is one compact record, not parallel design paperwork. Design notes belong in canonical docs. Work in small coherent slices; if a diff cannot be reviewed in one pass, split by capability. Do not introduce new feature dependencies to simplify an unrelated task. Routine reviewed commits and pushes to configured `origin` are authorized and expected for completed tasks. Publishing/release and destructive Git actions remain gated.
 
 ## Before coding
 
@@ -34,6 +34,6 @@ After first five completed tasks, inspect receipts: cost/tokens when known, lead
 
 ## Commit and push
 
-The user has authorized committing and pushing completed tasks to the configured `origin`. This authorization persists; do not ask again for routine task commits or pushes. After independent review, record the verdict, update progress and receipt, run the required final check, commit the task, and push its branch. Report results accurately. If the remote rejects a push or no remote is configured, keep the verified local commit and report the exact blocker.
+The user has authorized committing and pushing completed tasks to the configured `origin`. This authorization persists; do not ask again for routine task commits or pushes. After independent review, record the verdict, update progress and receipt, run the required final check, commit the task, and push its branch. Report the final task SHA and remote verification in the handoff; a self-referential receipt update is optional. If the remote rejects a push or no remote is configured, keep the verified local commit and report the exact blocker.
 
 The user has also authorized reasonable architectural and technical decisions autonomously after independent review. Do not add human approval gates beyond those required by an explicit repository decision or genuinely material product/release decision. Treat stated product scope, non-commercial use and accepted solver direction as standing authorization. Consult the user only when a new irreversible release/publishing choice, material scope change, or unresolved safety/accuracy trade-off exceeds that authorization.
