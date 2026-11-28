@@ -1,144 +1,24 @@
-# Proposed curriculum map
+# Curriculum map — revised proposal
 
-105 micro-lessons across 12 stages. This is a draft sequence, **not approved or implemented**. E-004 may reorder, merge or remove lessons. Review the early placement of measurement and power, algebra prerequisites, transistor model accuracy, digital thresholds, and whether latches require earlier time-domain concepts. Early lessons may use observation-only prebuilt circuits before the learner knows how to assemble a board.
+This sequence is a stress-tested proposal, not shipped content or an approved set of electrical models. Counts and times are planning estimates, not quotas; revise after E-010 usability work. Lesson names below describe planned outcomes, not stable runtime identifiers. New authored lessons need immutable semantic IDs and versions; the illustrative button fixture uses `button-led-control` so reordering stages does not silently change its meaning. The older `SxxLxx` identifiers described an unimplemented draft and are retired. No migration is implied for stored progress.
 
-## 01. Understanding electricity (8)
+The first complete stage is **Build and debug a switched loop**: seven connected activities in a prebuilt, editable low-voltage circuit. It provides a first prediction, measurement, physical board translation, repair and independent build before LEDs or detailed current-meter insertion add prerequisites. The sandbox remains available throughout. The MVP is stages 1–6 after E-011; E-010 delivers stage 1 and tests its usability before bulk authoring. Stage 7 and later need time-domain and later capabilities (E-012–E-014). Prerequisite arrows below form a directed acyclic graph.
 
-- S01L01 — What is an electric circuit?
-- S01L02 — Charge and current
-- S01L03 — Voltage as a difference
-- S01L04 — Conductors and insulators
-- S01L05 — Open and closed paths
-- S01L06 — Energy and electrical power
-- S01L07 — Predict what changes
-- S01L08 — Gate: diagnose a simple circuit
+| Stage (estimated lessons; minutes each) | Prerequisites | Sequence and outcome | Gate and required parts / analysis |
+|---|---|---|---|
+| 1. First switched circuit (7; 3–8) | None | Open/closed prebuilt loop; signed voltage between points; conventional current; strips and centre gap; split rails and schematic translation; trace and repair; transfer. | Predict open versus energized, diagnose a missing connection, then build a switched resistor loop on a different board. Ideal source, resistor, switch, wire, breadboard nets, DC, signed voltage and branch readout, X-ray. Readout is labeled simulator current, not an inserted meter. |
+| 2. Resistance and power (6; 4–10) | 1 | Units; insert and orient ammeter; change voltage/resistance; select a target current; energy, power and ratings; transfer. | Predict and verify a rated load. DC; signed inserted current meter with declared loading; resistor power and ratings. |
+| 3. LED indicators (6; 4–10) | 2 | Polarity; forward voltage at different currents; estimate resistance; verify ratings; diagnose dark LED; transfer. | Design a working indicator within its specified current window and ratings. DC; vetted LED/resistor models, signed terminal voltage/current and device limits. Model-dependent criteria await model audit. |
+| 4. Series, parallel and dividers (6; 5–12) | 3 | Series path; parallel branches; conservation; equal and loaded divider; transfer. | Predict load interaction, repair topology and build independently switched indicators. Ideal source, DC branch quantities and node differences; four isolated switch scenarios; rating checks. |
+| 5. Measure and diagnose (6; 5–12) | 4 | Reference/floating nodes; voltage sign and loading; current-mode errors; unpowered continuity/resistance; diagnostic choice; repair. | Diagnose and repair an unfamiliar board using a relevant valid measurement. DC; revision-bound results, inserted meter, documented loading and supported unpowered continuity or ohmmeter model; explain parallel paths. |
+| 6. Switch control and bias (6; 5–12) | 5 | Momentary contacts; series/parallel control; pull-down; pull-up with finite load; transfer. | Build a two-input indicator with a defined default and test all input combinations. DC, independently controlled switches, signed readings and specified load. Potentiometers follow divider work when modeled. |
+| 7. Capacitors and time (8; 5–12) | 6 | Charge and units; axes/cursor; charge/discharge; time constant; initialization/reset; compare R/C; threshold crossing. | Choose RC values to meet a time-to-voltage target and diagnose initial conditions. Capacitor, transient, bounded stimulus/timestep, explicit initial conditions, samples/interpolation and accessible plot. |
+| 8. Transistor switches (8; 6–14) | 7 | Pins, base current, BJT cutoff/saturation and base resistor, meaningful VGS, loaded MOSFET switching, compare, transfer. | Switch a rated load for specified low/high controls. Vetted BJT/MOSFET models, DC operating points, terminal signs and ratings. Threshold is specified at its test conditions, not a guaranteed fully-on voltage. |
+| 9. Amplification bridge (5; 6–14) | 8 | Bias, small input changes, load, clipping/headroom, transfer. | Measure local gain and explain clipping. Vetted transistor, specified load, repeated DC or validated sweep; frequency response waits for AC analysis. |
+| 10. Digital logic (8; 6–14) | 8 | Low/high/undefined ranges, inverter and truth table, NAND, NOR, AND/OR, XOR, half adder, design. | Test all truth-table rows with specified input voltages and output load; reject undefined levels. Vetted device models, DC and input/output thresholds. |
+| 11. Memory, timing and oscillation (8; 7–15) | 7 and 10 | Traces, feedback/reset, SR hold/invalid state, edges/timing, D storage, counter/oscillator, transfer. | Start from reset, write each value, demonstrate holds with the same held inputs and change on the specified event. Transient, pulse stimuli, timestep, initialization and characterized thresholds. |
+| 12. Independent design (7; 8–18) | 9 and 11 | Requirements, part/rating selection, light control, alarm or mixed repair, logic subsystem, composition, capstone. | Build and explain a design against published requirements and scenarios; accept multiple valid architectures. Previously validated models, analysis and instruments. |
 
-## 02. The breadboard (7)
+Each stage combines committed prediction, observation or measurement, debugging and transfer. Feedback and retries are available; explanations that cannot be deterministically assessed are clearly self-checks. Keep algebra assistance and unit conversions available before expecting calculations. Ensure equivalent physical layouts pass and give X-ray, LED state, current direction and graph values accessible text equivalents. Keyboard and touch paths need the same capabilities.
 
-- S02L01 — Meet the breadboard
-- S02L02 — Find hidden five-hole connections
-- S02L03 — Cross the centre gap
-- S02L04 — Power rails and split rails
-- S02L05 — Place components and connect wires
-- S02L06 — Trace an unfamiliar board
-- S02L07 — Gate: build from a diagram
-
-## 03. Resistance and Ohm’s law (10)
-
-- S03L01 — Resistance and units
-- S03L02 — Read resistor values
-- S03L03 — Predict current
-- S03L04 — Measure current in series
-- S03L05 — Change voltage
-- S03L06 — Change resistance
-- S03L07 — Find an unknown resistance
-- S03L08 — Power and resistor ratings
-- S03L09 — Compare two approaches
-- S03L10 — Gate: meet a current target
-
-## 04. LEDs and diodes (8)
-
-- S04L01 — Diode direction
-- S04L02 — Forward voltage and nonlinear behaviour
-- S04L03 — Identify LED polarity
-- S04L04 — Limit current safely
-- S04L05 — Choose a resistor from a target
-- S04L06 — Compare LED models
-- S04L07 — Debug a dark LED
-- S04L08 — Gate: design a safe indicator
-
-## 05. Series and parallel (10)
-
-- S05L01 — Trace series current
-- S05L02 — Voltage drops in series
-- S05L03 — Equivalent series resistance
-- S05L04 — Parallel branches
-- S05L05 — Equivalent parallel resistance
-- S05L06 — Kirchhoff current law
-- S05L07 — Kirchhoff voltage law
-- S05L08 — Voltage divider
-- S05L09 — Loaded voltage divider
-- S05L10 — Gate: independent LED branches
-
-## 06. Measurement and debugging (9)
-
-- S06L01 — Voltmeter across nodes
-- S06L02 — Ammeter inserted in series
-- S06L03 — Resistance with power off
-- S06L04 — Continuity and hidden nets
-- S06L05 — Find an open circuit
-- S06L06 — Find an unintended short
-- S06L07 — Reference and floating nodes
-- S06L08 — Plan a fault diagnosis
-- S06L09 — Gate: repair an unfamiliar board
-
-## 07. Switches and control (8)
-
-- S07L01 — Switches in a circuit
-- S07L02 — Momentary pushbutton
-- S07L03 — Two switches in series
-- S07L04 — Two switches in parallel
-- S07L05 — Potentiometer as variable resistor
-- S07L06 — Potentiometer as divider
-- S07L07 — Pull-up and pull-down resistors
-- S07L08 — Gate: controlled indicator
-
-## 08. Capacitors and time (9)
-
-- S08L01 — Charge storage
-- S08L02 — Capacitance and units
-- S08L03 — Observe a charging curve
-- S08L04 — Observe discharge
-- S08L05 — RC time constant
-- S08L06 — Predict at one time constant
-- S08L07 — Measure with time plot
-- S08L08 — Reset and initial conditions
-- S08L09 — Gate: design a delay
-
-## 09. Transistors (10)
-
-- S09L01 — A three-terminal device
-- S09L02 — BJT base current
-- S09L03 — BJT switch
-- S09L04 — Saturation and cutoff
-- S09L05 — Drive an LED with BJT
-- S09L06 — MOSFET gate voltage
-- S09L07 — MOSFET switching
-- S09L08 — Compare BJT and MOSFET
-- S09L09 — Amplification introduction
-- S09L10 — Gate: control a load
-
-## 10. Digital electronics (10)
-
-- S10L01 — Logic levels and thresholds
-- S10L02 — NOT from a transistor
-- S10L03 — AND
-- S10L04 — OR
-- S10L05 — NAND
-- S10L06 — NOR
-- S10L07 — XOR
-- S10L08 — Truth tables
-- S10L09 — Half adder
-- S10L10 — Gate: design a combinational circuit
-
-## 11. Memory, timing and oscillation (9)
-
-- S11L01 — Feedback
-- S11L02 — SR latch
-- S11L03 — Invalid latch state
-- S11L04 — Clock and edge
-- S11L05 — D flip-flop
-- S11L06 — Counter
-- S11L07 — RC timing and oscillator
-- S11L08 — Observe timing traces
-- S11L09 — Gate: store and change a bit
-
-## 12. Independent circuit design (7)
-
-- S12L01 — Read a requirement
-- S12L02 — Choose components and ratings
-- S12L03 — Design a light controller
-- S12L04 — Design an alarm
-- S12L05 — Debug a mixed circuit
-- S12L06 — Build a simple logic subsystem
-- S12L07 — Capstone: explain and demonstrate
+Solver observations from E-002 inform contracts, not product readiness: a real ngspice WASM probe produced DC divider, diode and RC results in Chromium and desktop WebKit; failed solves exposed prior vectors, and a floating island produced suspect absolute values. Assess only valid current-revision results with defined references and explicit terminal order; treat failure, stale data, undefined voltage and valid zero distinctly. Source and device-current signs must be mapped to named terminal conventions. The probe's generic diode is not an approved LED model, and package/model licensing remains unresolved. The sample contracts in [samples](samples.md) are proposals and must be run against vetted models before release.

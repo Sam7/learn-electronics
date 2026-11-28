@@ -1,12 +1,12 @@
 # Progress tracker
 
-Last updated: 2026-11-28. Seed produced; no implementation task has been independently reviewed or completed. The starter UI and checks are scaffolding, not completed E-001. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
+Last updated: 2026-11-28. The repository is a seed with E-001 independently reviewed and completed; the starter UI and checks remain scaffolding. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
 
 | Task | Status | Evidence / next action |
 |---|---|---|
 | E-001 | DONE | [Receipt](receipts/E-001.md): lockfile committed; full check passed; guard accepted the valid public import and rejected forbidden import/cycle fixtures; OpenCode v2.1.4 profiles discovered; Codex subagent workflow documented; fresh independent PASS_WITH_NOTES, minor correction completed and re-reviewed. |
-| E-002 | TODO | Test real ngspice WASM. |
-| E-004 | TODO | Stress test curriculum. |
+| E-002 | IN_PROGRESS | Desktop Chromium/WebKit ngspice 45.2 probe and isolated pinned harness produced DC, diode and RC results; failure can return stale vectors, floating islands are suspect, and embedded model redistribution terms need resolution. Independent review underway; iPad Safari is untested. [Decision report](../research/ngspice-wasm-spike.md) |
+| E-004 | DONE | [Receipt](receipts/E-004.md): revised prerequisite map and MVP, gate rubric, six sample fixture contracts and signed-current fixture; independent PASS_WITH_NOTES after one repair. Proposed content awaits product acceptance and later model/usability validation. |
 | E-003 | TODO | Design domain after discovery. |
 | E-005 | TODO | Await domain approval. |
 | E-006 | TODO | Await compiler. |

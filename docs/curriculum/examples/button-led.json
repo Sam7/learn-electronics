@@ -1,14 +1,12 @@
 {
   "status": "illustrative-not-runtime-schema",
-  "id": "S07L02",
+  "id": "button-led-control",
+  "version": 1,
   "objective": "Use a momentary switch to control an LED safely",
-  "prerequisites": [
-    "S04L08",
-    "S07L01"
-  ],
+  "prerequisites": ["led-indicator-design", "switch-contact-basics"],
   "roles": {
-    "button": "learner-selected pushbutton",
-    "indicator": "learner-selected LED"
+    "button": "one unambiguously learner-selected pushbutton",
+    "indicator": "one unambiguously learner-selected LED"
   },
   "starter": {
     "description": "5 V supply, LED and resistor available; missing switched connection",
@@ -31,28 +29,21 @@
   "scenarios": [
     {
       "name": "released",
-      "switch": {
-        "role": "button",
-        "state": "open"
-      },
+      "switch": { "role": "button", "state": "open" },
       "assertions": [
         {
-          "quantity": "forwardCurrentA",
+          "quantity": "anodeTerminalCurrentMagnitudeA",
           "role": "indicator",
-          "min": 0,
           "max": 0.0001
         }
       ]
     },
     {
       "name": "pressed",
-      "switch": {
-        "role": "button",
-        "state": "closed"
-      },
+      "switch": { "role": "button", "state": "closed" },
       "assertions": [
         {
-          "quantity": "forwardCurrentA",
+          "quantity": "anodeTerminalCurrentIntoDeviceA",
           "role": "indicator",
           "min": 0.005,
           "max": 0.015
@@ -61,9 +52,11 @@
     }
   ],
   "constraints": [
-    "validSimulation",
+    "validCurrentRevisionSimulationInEveryScenario",
+    "definedUnambiguousRoleAndQuantity",
     "noInvalidSourceShort",
-    "withinModelRatings"
+    "withinAuditedModelRatingsInEveryScenario",
+    "scenariosCloneSameLearnerBoardRevision"
   ],
   "hints": [
     "Trace a complete path.",
@@ -71,10 +64,12 @@
     "Use a current-limiting resistor."
   ],
   "testCases": [
-    "starter fails",
-    "valid solution passes",
-    "alternate placement and resistor order pass",
-    "short, no switch, reversed LED and excessive current fail"
+    "starter fails pressed scenario",
+    "valid low-side switch with safe series resistor passes",
+    "valid high-side switch and alternate resistor order pass",
+    "switch bypass, open path, reversed LED, invalid short and excessive current fail",
+    "negative released leakage within magnitude bound passes; magnitude beyond bound fails",
+    "missing or ambiguous role, decoy LED, stale result, failed run and undefined quantity fail"
   ],
-  "notes": "All values SI; verify on actual part models before release. This example intentionally lacks runtime IDs and geometry."
+  "notes": "Illustrative only: SI units, anode current positive into LED, and released magnitude includes either sign. Role IDs and runtime schema are proposals. Both thresholds and ratings require validation against the selected audited LED and switch models before release."
 }
