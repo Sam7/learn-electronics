@@ -4,7 +4,7 @@ Last updated: 2026-11-28. Seed produced; no implementation task has been indepen
 
 | Task | Status | Evidence / next action |
 |---|---|---|
-| E-001 | IN_PROGRESS | [Receipt](receipts/E-001.md): dependencies installed, lockfile committed, `npm run check` passed, OpenCode v2.1.4 profiles discovered, Codex subagent workflow documented, and architecture guard positive/negative fixtures verified. Awaiting independent re-review and any noted closure gaps. |
+| E-001 | DONE | [Receipt](receipts/E-001.md): lockfile committed; full check passed; guard accepted the valid public import and rejected forbidden import/cycle fixtures; OpenCode v2.1.4 profiles discovered; Codex subagent workflow documented; fresh independent PASS_WITH_NOTES, minor correction completed and re-reviewed. |
 | E-002 | TODO | Test real ngspice WASM. |
 | E-004 | TODO | Stress test curriculum. |
 | E-003 | TODO | Design domain after discovery. |

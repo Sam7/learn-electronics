@@ -31,3 +31,7 @@ Lead retains architectural ownership and integration. Use scout for scoped read-
 ## Harness tuning
 
 After first five completed tasks, inspect receipts: cost/tokens when known, lead and reviewer attempts, time, defect escapes, recurring findings, unnecessary checks. If rule yields no value, simplify. If repeated finding is mechanically enforceable, add a narrow guard and regression test. Don't automate a speculative process before it is needed. Unrelated debt gets a backlog entry only when concrete user or maintenance impact exists.
+
+## Commit and push
+
+The user has authorized committing and pushing completed tasks to the configured `origin`. After the final independent review, record the verdict, update progress and receipt, run the required final check, commit the task, and push its branch. Report commit and push results accurately. If the remote rejects a push or no remote is configured, keep the verified local commit and report the exact blocker; do not claim publication.
