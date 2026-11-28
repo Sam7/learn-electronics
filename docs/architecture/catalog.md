@@ -10,13 +10,13 @@
 | App | `src/app/index.tsx` | Single composition shell; no simulator |
 | UI | `src/ui/index.tsx` | `SeedScreen`, honest bootstrap status |
 | UI | `src/ui/styles.css` | Minimal seed presentation |
+| Circuit | `src/domain/circuit/index.ts` | `CircuitBoard` validates immutable edits and restores reference-only saves against trusted layout/definitions; `inspectConnectivity` derives physical nets; `compileCircuit` maps ordered element terminals and reference; `equivalentCircuits` compares corresponding electrical topology. |
 
 ## Proposed — accepted for implementation in E-003; not yet implemented
 
 | Owner | Candidate API / UI | Intended responsibility |
 |---|---|---|
-| Circuit (`src/domain/circuit/index.ts`) | BoardLayout, CircuitBoard, PartDefinition | Versioned physical layout, immutable edits and placement invariants; workbench caller |
-| Circuit (`src/domain/circuit/index.ts`) | inspectConnectivity, prepareCircuit | Board groups and analysis-specific electrical projection with reference diagnostics; e.g. `inspectConnectivity(snapshot).sameNet(a, b)` |
+| Circuit (`src/domain/circuit/index.ts`) | prepareCircuit | E-006 analysis-specific electrical projection with model-aware reference diagnostics |
 | Circuit (`src/domain/circuit/index.ts`) | ModelCatalog | Versioned electrical models, terminal order and ratings; preparation caller |
 | Learning (`src/domain/learning/index.ts`) | Lesson, Activity, Attempt, Scenario, Assertion | Declarative requirements and frozen submission scenarios; curriculum and assessment callers |
 | Learning (`src/domain/learning/index.ts`) | evaluateAssessment, Progress | Role-bound, behavior-based gates and versioned progress; application caller |
