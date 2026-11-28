@@ -1,6 +1,6 @@
 # ADR-002 — Single React/TypeScript application, native SVG workbench
 
-Status: accepted initial frontend direction. The E-003 board and solve boundary is proposed, pending independent review and human acceptance.
+Status: accepted direction, including the E-003 board and solve boundary (2026-11-28).
 
 Decision: Vite, React, TypeScript, native SVG, browser Pointer Events and reusable workbench. Use one modular application with explicit dependency rules and a composition root. Add state tooling or shadcn/Tailwind only when the first real slice demonstrates need. Static deployment and local progress initially.
 

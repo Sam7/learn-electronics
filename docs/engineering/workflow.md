@@ -34,4 +34,6 @@ After first five completed tasks, inspect receipts: cost/tokens when known, lead
 
 ## Commit and push
 
-The user has authorized committing and pushing completed tasks to the configured `origin`. After the final independent review, record the verdict, update progress and receipt, run the required final check, commit the task, and push its branch. Report commit and push results accurately. If the remote rejects a push or no remote is configured, keep the verified local commit and report the exact blocker; do not claim publication.
+The user has authorized committing and pushing completed tasks to the configured `origin`. This authorization persists; do not ask again for routine task commits or pushes. After independent review, record the verdict, update progress and receipt, run the required final check, commit the task, and push its branch. Report results accurately. If the remote rejects a push or no remote is configured, keep the verified local commit and report the exact blocker.
+
+The user has also authorized reasonable architectural and technical decisions autonomously after independent review. Do not add human approval gates beyond those required by an explicit repository decision or genuinely material product/release decision. Treat stated product scope, non-commercial use and accepted solver direction as standing authorization. Consult the user only when a new irreversible release/publishing choice, material scope change, or unresolved safety/accuracy trade-off exceeds that authorization.

@@ -1,9 +1,9 @@
 # ADR-001 — Use ngspice from the beginning
 
-Status: accepted product direction (2026-11-28); E-002 spike verified feasibility, production artifact selection and licensing remain pending.
+Status: accepted product direction (2026-11-28); E-002 spike verified feasibility. The user confirms open-source non-commercial development may use LGPL components if obligations are met. Exact production artifact, compliance materials and unresolved model redistribution remain release gates; they do not block local development.
 
 Context: advanced curriculum requires nonlinear devices, transient analysis and model accuracy. We considered a native TypeScript MNA solver, a hybrid pair, embedding Falstad and ngspice WASM.
 
-Decision: use ngspice as sole electrical calculation engine via EEcircuit if feasibility is confirmed. Own the physical-to-electrical compiler, adapter contract, diagnostics, UI and assessment. No parallel simplified electrical solver. Use explicit ideal or documented real component models as appropriate to the lesson.
+Decision: use ngspice as the sole electrical calculation engine. Use `eecircuit-engine@1.9.0` for isolated local development and integration work while evaluating the simplest compliant production path. Prefer the existing distribution with applicable notices and corresponding/relinkable materials, excluding model cards whose redistribution terms are unresolved; rebuild only if required to satisfy obligations or remove those cards. Own the physical-to-electrical compiler, adapter contract, diagnostics, UI and assessment. No parallel simplified electrical solver. Use explicit ideal or documented real component models as appropriate to the lesson.
 
 Consequences: the [E-002 spike](../research/ngspice-wasm-spike.md) used a pinned EEcircuit ngspice 45.2 worker in Chromium and Windows WebKit and exposed stale output after failed solves and unreferenced island values. Desktop Safari/iPadOS and production distribution remain unverified. E-006 must establish freshness, references, extraction, model provenance and licensing for its exact artifact or prove an appropriately licensed model-free ngspice build. If the wrapper is inadequate, investigate alternatives using ngspice; escalate any proposed physics-engine change. See [simulation proposal](../architecture/simulation.md).

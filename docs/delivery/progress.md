@@ -7,8 +7,8 @@ Last updated: 2026-11-28. The repository is a seed with E-001 independently revi
 | E-001 | DONE | [Receipt](receipts/E-001.md): lockfile committed; full check passed; guard accepted the valid public import and rejected forbidden import/cycle fixtures; OpenCode v2.1.4 profiles discovered; Codex subagent workflow documented; fresh independent PASS_WITH_NOTES, minor correction completed and re-reviewed. |
 | E-002 | DONE | [Receipt](receipts/E-002.md): exact-pinned isolated browser-worker spike; Chromium/WebKit electrical, failure, recovery and repeat-run probes; provenance, metrics and explicit license/device gates; independent PASS after two minor harness corrections. Production redistribution and iPad Safari remain unverified. [Decision report](../research/ngspice-wasm-spike.md) |
 | E-004 | DONE | [Receipt](receipts/E-004.md): revised prerequisite map and MVP, gate rubric, six sample fixture contracts and signed-current fixture; independent PASS_WITH_NOTES after one repair. Proposed content awaits product acceptance and later model/usability validation. |
-| E-003 | IN_PROGRESS | [Receipt](receipts/E-003.md): concrete domain/simulation/ADR proposal passed independent review and full check. Awaiting human acceptance before any feature implementation. |
-| E-005 | TODO | Await domain approval. |
+| E-003 | DONE | [Receipt](receipts/E-003.md): reviewed domain/simulation/ADR proposal accepted by the user on 2026-11-28; implementation authorized. |
+| E-005 | IN_PROGRESS | E-003 accepted. TDD circuit-board/connectivity/compiler slice underway; domain remains free of React/WASM/vendor code. |
 | E-006 | TODO | Await compiler. |
 | E-007 | TODO | Await simulation. |
 | E-008 | TODO | Await workbench. |

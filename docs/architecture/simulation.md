@@ -1,6 +1,6 @@
 # Simulation integration specification — E-003 proposal
 
-**Status: proposed; independent review and human acceptance pending.** ngspice is the sole planned electrical solver. E-002 confirmed feasibility of `eecircuit-engine@1.9.0` in a disposable browser worker, but did not authorize its production distribution. Resolve embedded model and linked-component provenance and licensing, or prove a model-free ngspice WASM build, before shipping. The generic spike diode is not a validated commercial LED. See the [measured spike](../research/ngspice-wasm-spike.md) and [ADR-001](../decisions/001-ngspice.md).
+**Status: accepted for implementation by the user on 2026-11-28; APIs below remain unimplemented.** ngspice is the sole planned electrical solver. E-002 confirmed feasibility of `eecircuit-engine@1.9.0` in a disposable browser worker. Development may use the spike; before shipping, satisfy applicable license obligations and resolve embedded model provenance/redistribution or exclude unresolved model cards. The generic spike diode is not a validated commercial LED. See the [measured spike](../research/ngspice-wasm-spike.md) and [ADR-001](../decisions/001-ngspice.md).
 
 ## Port and result contract
 

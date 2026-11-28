@@ -1,6 +1,6 @@
 # Domain design — E-003 proposal
 
-**Status: proposed; independent review and human acceptance pending.** No APIs below are implemented. The design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
+**Status: accepted for implementation by the user on 2026-11-28; APIs below remain unimplemented.** The design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
 
 ## Contexts and language
 

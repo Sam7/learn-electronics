@@ -11,7 +11,7 @@
 | UI | `src/ui/index.tsx` | `SeedScreen`, honest bootstrap status |
 | UI | `src/ui/styles.css` | Minimal seed presentation |
 
-## Proposed — not implemented; E-003 review and acceptance pending
+## Proposed — accepted for implementation in E-003; not yet implemented
 
 | Owner | Candidate API / UI | Intended responsibility |
 |---|---|---|

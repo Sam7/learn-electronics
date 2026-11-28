@@ -1,6 +1,6 @@
 # ADR-003 — Declarative curriculum and behavioural gates
 
-Status: accepted declarative curriculum direction; E-004 sequence and E-003 assessment contracts are proposals pending product acceptance.
+Status: accepted declarative curriculum direction, E-004 revised sequence and E-003 assessment contracts (2026-11-28); individual lessons still require implementation and validation.
 
 Decision: common lesson runner driven by versioned data and circuit fixtures. Assess actual electrical results, measurement interactions, prediction and scenario constraints. Use topology only when it is the learning objective. Multiple valid constructions pass. Prediction answers stay hidden until submitted. New lessons normally require no page code.
 
