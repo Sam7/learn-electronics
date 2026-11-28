@@ -1,0 +1,18 @@
+{
+  "name": "electronics-steps-e002-ngspice-wasm-spike",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "probe": "node probe.mjs"
+  },
+  "devDependencies": {
+    "eecircuit-engine": "1.9.0",
+    "playwright": "1.61.1",
+    "vite": "7.3.8"
+  }
+}
