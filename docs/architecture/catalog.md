@@ -7,9 +7,11 @@
 | Owner | Entry | Purpose |
 |---|---|---|
 | App | `src/main.tsx` | Browser bootstrap |
-| App | `src/app/index.tsx` | Single composition shell; simulation is not yet wired into learner-facing UI |
-| UI | `src/ui/index.tsx` | `SeedScreen`, honest bootstrap status |
-| UI | `src/ui/styles.css` | Minimal seed presentation |
+| App | `src/app/index.tsx` | Composition root owns immutable board history/revision, simulation cancellation and stale-result handling; supplies trusted starter board and model definitions. |
+| App | `src/app/board.ts` | Versioned `breadboard-10@1` physical geometry and battery/resistor/generic-diode/switch definitions; starter is a real 5 V switched loop. |
+| UI | `src/ui/index.tsx` | Reusable `Workbench`: named-hole placement/wiring, select/rotate/delete, undo, explicit reference, X-ray and typed simulator readings. It accepts the `breadboard-10@1` layout. |
+| UI | `src/ui/styles.css` | Responsive workbench layout with scrollable socket board, 44 px hole targets and keyboard focus states. |
+| UI tests | `src/ui/workbench.test.tsx`, `tests/workbench/` | Accessible workbench behavior plus production-built Playwright Chromium/WebKit smoke probes for keyboard, touch, solver results and edits. |
 | Circuit | `src/domain/circuit/index.ts` | `CircuitBoard` validates immutable edits and restores reference-only saves; `inspectConnectivity` derives physical nets; `compileCircuit` maps ordered terminals and reference; `equivalentCircuits` compares topology; `operatingPointCatalog` and `prepareOperatingPoint` validate model metadata and prepare the DC projection with explicit reference and diagnostics. |
 | Application | `src/application/index.ts` | `Simulator`, `SimulationRequest` and typed outcomes; `SimulationSession` rejects superseded or mismatched results. Current slice is operating-point only. |
 | Adapter | `src/adapters/index.ts` | `createNgspiceAdapter` creates the pinned worker adapter; `NgspiceAdapter` encodes DC SPICE, validates title/vector freshness and shape, and maps supported readings. Development/integration use only; redistribution remains gated. |
@@ -21,7 +23,6 @@
 |---|---|---|
 | Learning (`src/domain/learning/index.ts`) | Lesson, Activity, Attempt, Scenario, Assertion | Declarative requirements and frozen submission scenarios; curriculum and assessment callers |
 | Learning (`src/domain/learning/index.ts`) | evaluateAssessment, Progress | Role-bound, behavior-based gates and versioned progress; application caller |
-| UI | Workbench, BreadboardView, WireView, PartRenderer | Reusable interaction/rendering |
 | UI | PartPalette, PartInspector, InstrumentPanel | Reusable controls |
 | UI | LessonStep, PredictionInput, FeedbackPanel | Shared lesson activity surfaces |
 | Curriculum | lesson registry, fixtures | Data not pages |

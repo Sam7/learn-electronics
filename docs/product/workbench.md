@@ -2,6 +2,8 @@
 
 A restrained 2D visual lab, centered on the circuit. Left or top: lesson objective, compact explanation, prediction input and hints. Center: reusable SVG workbench with breadboard, power supply and components. Right or bottom: instruments, run/reset, observations and actionable assessment feedback. On tablet stack panels and keep board zoomable; no hover-only actions.
 
+E-007 implements the first editor slice: a versioned ten-column breadboard, named-hole parts and wires, select/rotate/delete/undo, physical X-ray, explicit reference and a real DC run panel. The current panel reports signed part currents; meter insertion, ratings, prediction, lessons and assessment remain later work. The LED-shaped part uses the generic diode teaching model and does not simulate light.
+
 ```
 +----------------------------------------------------------+
 | Stage 3 / lesson 4       progress       sandbox / reset  |
@@ -18,6 +20,6 @@ Shared interactions: tap a part then holes; drag when helpful; snap preview and 
 
 Simulation is explicit run in prediction exercises, optionally live in sandbox. Do not reveal answers via animations, meter readouts or accessibility labels before prediction submission. Indicate stale results after edits; cancel or ignore stale worker replies using revision IDs. Distinguish conventional current vs electron flow and absolute/reference voltage vs voltage differences. Avoid using colour alone; include text and direction. Ideal wire-current ambiguity: only draw a unique computed branch or a clearly labelled illustrative path. Meter has mode, probes and units; voltmeter across nodes, ammeter inserted in series, resistance/continuity on unpowered circuits.
 
-Component system: use one configurable `Workbench`, `PartPalette`, `PartInspector`, `InstrumentPanel`, `LessonStep`, `FeedbackPanel` concept (proposed names, not implemented). SVG part renderers by physical footprint, not by lesson. A new lesson should reuse these. Look up catalog first. A new component or interaction is justified only when an existing contract cannot represent the required capability without compromising its purpose.
+Component system: `Workbench` is implemented as one configurable editor. `PartPalette`, `PartInspector`, `InstrumentPanel`, `LessonStep` and `FeedbackPanel` remain proposed concepts. SVG part renderers should follow physical footprints, not lessons. A new lesson should reuse these shared surfaces. Look up the catalog first. A new component or interaction is justified only when an existing contract cannot represent the required capability without compromising its purpose.
 
 Testing: actual touch and keyboard placement, visible focus, invalid snap, undo, route crossing, hidden answer gating, reset, rapid edits and stale result isolation. Browser screenshots or Playwright traces are evidence, not substitutes for electrical tests.

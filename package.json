@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "test:solver": "vite build --config tests/solver/vite.config.mjs && node tests/solver/probe.mjs chromium",
     "check:seed": "node scripts/check-seed.mjs",
-    "check": "npm run check:seed && npm run typecheck && npm run lint && npm run arch && npm test && npm run build"
+    "check": "npm run check:seed && npm run typecheck && npm run lint && npm run arch && npm test && npm run build",
+    "test:workbench": "npm run build && node tests/workbench/probe.mjs chromium"
   },
   "dependencies": {
     "react": "^19.1.0",

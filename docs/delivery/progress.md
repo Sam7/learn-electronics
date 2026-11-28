@@ -1,6 +1,6 @@
 # Progress tracker
 
-Last updated: 2026-11-29. E-001 through E-006 are completed and independently reviewed. The UI, learning runtime and curriculum remain future tasks. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
+Last updated: 2026-11-29. E-001 through E-007 are completed and independently reviewed. E-008 and E-009 are ready to start. The learning runtime and curriculum remain future tasks. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
 
 | Task | Status | Evidence / next action |
 |---|---|---|
@@ -10,9 +10,9 @@ Last updated: 2026-11-29. E-001 through E-006 are completed and independently re
 | E-003 | DONE | [Receipt](receipts/E-003.md): reviewed domain/simulation/ADR proposal accepted by the user on 2026-11-28; implementation authorized. |
 | E-005 | DONE | [Receipt](receipts/E-005.md): immutable physical board, trusted versioned save/restore, union-find connectivity and ordered element compiler; 13 circuit tests; independent PASS_WITH_NOTES after one repair. |
 | E-006 | DONE | [Receipt](receipts/E-006.md): validated DC model catalog/projection, typed simulator session and real ngspice worker; 45 unit tests, Chromium 149 and WebKit 26.5 pass; CI real-solver test added; independent PASS_WITH_NOTES after one prototype-key repair. Learner-facing UI, Safari/iPadOS and production redistribution remain unverified/gated. |
-| E-007 | TODO | Ready: E-005 circuit editing primitives and E-006 DC simulation are complete; build the reusable interactive SVG workbench. |
-| E-008 | TODO | Await workbench. |
-| E-009 | TODO | Await contracts and workbench. |
+| E-007 | DONE | [Receipt](receipts/E-007.md): reusable breadboard editor, actual DC run, responsive keyboard/touch and production Playwright smoke; Chromium and WebKit passed; independent PASS_WITH_NOTES after one repair round. |
+| E-008 | TODO | Ready: add probe/meter interaction and model ratings. |
+| E-009 | TODO | Ready: implement learning runtime, scenarios, assessment and progress. |
 | E-010 | TODO | Await learning runtime. |
 | E-011 | TODO | Await first-stage validation. |
 | E-012 | TODO | Await core curriculum. |
@@ -24,8 +24,8 @@ Last updated: 2026-11-29. E-001 through E-006 are completed and independently re
 ## Current uncertainties
 
 - Desktop Safari, iPadOS Safari, target-device performance and memory remain unverified.
-- The E-006 worker supports DC operating points only and is not wired into the learner-facing UI.
+- The E-006 worker supports DC operating points only and is wired into the E-007 workbench; meter insertion, ratings and transient analysis remain future work.
 - Release compliance for the tested wrapper binary, exact corresponding source/build inputs and embedded model redistribution remains unverified; development use is authorized.
-- Learning runtime, workbench, curriculum implementation and release validation remain ahead in the backlog.
+- Learning runtime, curriculum implementation and release validation remain ahead in the backlog.
 
 See [backlog](backlog.md), [receipt template](receipt-template.md). Do not mark DONE without actual independent review and evidence; AWAITING_REVIEW is valid when blocked on reviewer.

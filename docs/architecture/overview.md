@@ -1,6 +1,6 @@
 # Architecture overview
 
-One Vite/React/TypeScript application with feature modules, not a monorepo or microservices. Domain-first, dependency direction inward. Static hosting; no backend. E-003 boundaries are accepted. E-005 implements the physical circuit board/compiler; E-006 implements validated DC preparation, a typed simulator/session port and an ngspice worker adapter. The adapter is not yet wired into learner-facing React interactions. Transient analysis, learning runtime and workbench remain future tasks.
+One Vite/React/TypeScript application with feature modules, not a monorepo or microservices. Domain-first, dependency direction inward. Static hosting; no backend. E-003 boundaries are accepted. E-005 implements the physical circuit board/compiler; E-006 implements validated DC preparation, a typed simulator/session port and an ngspice worker adapter. E-007 connects these through a reusable breadboard workbench with explicit reference, editing controls, X-ray and real DC readings. Meter insertion/ratings, predictions, assessments, curriculum runtime and transient analysis remain future tasks.
 
 ```mermaid
 flowchart TD

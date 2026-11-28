@@ -14,3 +14,4 @@ jobs:
       - name: Install Chromium for real solver integration
         run: npx playwright install --with-deps chromium
       - run: npm run test:solver
+      - run: npm run test:workbench

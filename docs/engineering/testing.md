@@ -1,6 +1,6 @@
 # Testing strategy
 
-Test-first for behavioural changes: failure reason, minimal implementation, green, refactor. Test observable behavior and invariants, not private methods. Fixtures should be independently specified, not derived using the same algorithm as production. The seed has only a real static smoke test; all electrical tests below are future tasks.
+Test-first for behavioural changes: failure reason, minimal implementation, green, refactor. Test observable behavior and invariants, not private methods. Fixtures should be independently specified, not derived using the same algorithm as production. The repository has domain and application unit tests, a real ngspice browser-worker integration probe, and a production-built workbench browser smoke suite; remaining layer coverage is listed below.
 
 | Layer | Test focus | Tool |
 |---|---|---|
@@ -9,7 +9,7 @@ Test-first for behavioural changes: failure reason, minimal implementation, gree
 | Adapter | real ngspice WASM, netlist grammar, actual vector signs/units, failures, repeat runs | integration in browser worker |
 | Physics | independently computed analytic values, model-specific tolerances, KCL and power conservation | real solver tests |
 | Curriculum | starter/solution/alternative/wrong fixtures, prerequisites, gate accuracy | schema and integration tests |
-| UI | touch, keyboard, wiring, run and hidden results, undo, restart and progress | Playwright after first workbench slice |
+| UI | touch, keyboard, wiring, run and hidden results, undo, restart and progress | `npm run test:workbench` (Chromium); `node tests/workbench/probe.mjs webkit` (WebKit) |
 
 ## Golden circuits
 
@@ -23,4 +23,4 @@ Test-first for behavioural changes: failure reason, minimal implementation, gree
 
 Did red fail for the right reason? Could a stub that always succeeds pass these tests? Are expected values independent? Do negative and boundary cases assert specific semantics? Is a real solver integration test present for electrical adapter changes? Did tests accidentally constrain valid alternate circuit arrangements? Is a test only mocking the code under test? Avoid coverage target theatre; add coverage report after meaningful domain exists. Mutation testing (e.g. Stryker) only if escaped logic defects justify it; do not add initially.
 
-Run targeted `npm test -- <test path>` during red/green; final `npm run check`. Add real browser suites at E-006 and E-007, document command and CI. Never imply omitted browser/device tests ran. Record actual commands and outcomes in receipt.
+Run targeted `npm test -- <test path>` during red/green; final `npm run check`. The production-built browser suites at E-006 and E-007 run in CI. Never imply omitted browser/device tests ran. Record actual commands and outcomes in receipt.

@@ -2,7 +2,7 @@
 
 A browser-based learning laboratory that takes a learner from zero electronics knowledge to independent circuit design and digital computation. **Simplify the learning experience, not the physics.**
 
-Status: E-006 complete, 2026-11-29. The circuit domain models immutable boards, physical connectivity and DC operating-point preparation. A pinned ngspice worker adapter passes real Chromium and WebKit tests. The React shell, workbench, learning runtime and curriculum remain scaffolding. Redistribution of the tested engine package and embedded model cards remains a release gate; it does not block local development.
+Status: E-007 complete, 2026-11-29. The circuit domain supports immutable boards, physical connectivity and DC operating-point preparation. A pinned ngspice worker powers a reusable breadboard workbench with placement, wiring, undo, X-ray and real run results. Measurement, the learning runtime, predictions, assessment and curriculum implementation remain future work. Redistribution of the tested engine package and embedded model cards remains a release gate; it does not block local development.
 
 ## Start here
 
