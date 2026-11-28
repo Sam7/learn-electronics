@@ -11,16 +11,16 @@
 | UI | `src/ui/index.tsx` | `SeedScreen`, honest bootstrap status |
 | UI | `src/ui/styles.css` | Minimal seed presentation |
 
-## Proposed — not implemented; validate in E-003
+## Proposed — not implemented; E-003 review and acceptance pending
 
 | Owner | Candidate API / UI | Intended responsibility |
 |---|---|---|
-| Circuit | BoardLayout, CircuitBoard, PartDefinition | Physical connectivity & placement invariants |
-| Circuit | compileCircuit | Board snapshot → electrical model |
-| Circuit | ModelCatalog | Versioned electrical models & ratings |
-| Learning | Lesson, Activity, Scenario, Assertion | Declarative authored requirements |
-| Learning | evaluateAssessment, Progress | Behaviour-based gates |
-| Application | Simulator port, RunCircuit, AssessAttempt | Orchestration |
+| Circuit (`src/domain/circuit/index.ts`) | BoardLayout, CircuitBoard, PartDefinition | Versioned physical layout, immutable edits and placement invariants; workbench caller |
+| Circuit (`src/domain/circuit/index.ts`) | inspectConnectivity, prepareCircuit | Board groups and analysis-specific electrical projection with reference diagnostics; e.g. `inspectConnectivity(snapshot).sameNet(a, b)` |
+| Circuit (`src/domain/circuit/index.ts`) | ModelCatalog | Versioned electrical models, terminal order and ratings; preparation caller |
+| Learning (`src/domain/learning/index.ts`) | Lesson, Activity, Attempt, Scenario, Assertion | Declarative requirements and frozen submission scenarios; curriculum and assessment callers |
+| Learning (`src/domain/learning/index.ts`) | evaluateAssessment, Progress | Role-bound, behavior-based gates and versioned progress; application caller |
+| Application (`src/application/index.ts`) | Simulator port, RunCircuit, AssessAttempt | Typed execution, revision ownership and orchestration; app composition and UI callers |
 | Adapters | NgspiceWorkerAdapter, LocalProgressStore | Infrastructure |
 | UI | Workbench, BreadboardView, WireView, PartRenderer | Reusable interaction/rendering |
 | UI | PartPalette, PartInspector, InstrumentPanel | Reusable controls |

@@ -1,6 +1,6 @@
-# Architecture overview — proposed, pending E-003
+# Architecture overview — E-003 proposal
 
-Start as one Vite/React/TypeScript application with feature modules, not a monorepo or microservices. Domain-first, dependency direction inward. Static hosting; no backend. This map defines intended package boundaries now and will be refined after the domain workshop.
+Start as one Vite/React/TypeScript application with feature modules, not a monorepo or microservices. Domain-first, dependency direction inward. Static hosting; no backend. The domain workshop proposes the boundaries and flow below; independent review and human acceptance are pending. No production domain or simulator is implemented.
 
 ```mermaid
 flowchart TD
@@ -28,6 +28,6 @@ flowchart TD
 
 Dependency policy (same module allowed, no cycles): domain/circuit imports only itself; domain/learning may import circuit; application may import domains; adapters may import application/domain; ui may import application/domain; curriculum may import domains; app may import all. Type-only imports also count. Cross-module callers use `index.ts` or `index.tsx` public entries; private modules stay private. `main.tsx` is an entrypoint, not a domain service. Enforced by `dependency-cruiser.cjs`; update rules deliberately alongside accepted ADR if boundaries change. Add package-specific external restrictions when needed, not an elaborate generalized framework. No generic `shared` dumping ground; extract a shared concept only when two owners genuinely share a stable invariant.
 
-Flow: physical board snapshot → compile explicit nets → validated circuit model → application simulation port → adapter encodes SPICE → worker executes ngspice → normalize result → application correlates revision → assessment and UI. Curriculum supplies task and assertions, never engine calls. Model catalog identifies component revision; persistent formats use versioned data and do not serialize executable class methods.
+Proposed flow: immutable physical board snapshot → inspect inherent and jumper connectivity → prepare an analysis-specific electrical projection with explicit reference → application simulation port → adapter encodes SPICE → worker executes ngspice → adapter establishes fresh, valid output and normalizes results → application correlates request, scenario and session revision → assessment and UI. Curriculum supplies task and assertions, never engine calls. Model catalog identifies component revision; persistent formats use versioned data and do not serialize executable class methods. The [domain proposal](domain.md) separates physical topology from the solve projection and describes floating and invalid circuit diagnostics; [simulation](simulation.md) defines evidence required before results are exposed.
 
 `docs/architecture/catalog.md` lists actual reusable modules and planned candidates separately. New reusable public APIs must be recorded with owner, example, and entrypoint. Architectural changes require a short ADR and corresponding tests/checks. Keep docs truthful: planned does not mean implemented.
