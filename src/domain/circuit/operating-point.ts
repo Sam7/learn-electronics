@@ -96,6 +96,8 @@ function readModel(element: CircuitElement, model: OperatingPointModel, terminal
       if (setting !== 0 && setting !== 1) return undefined;
       return { ...branch, kind: model.kind, state: setting === 1 ? 'closed' : 'open' };
     }
+    case 'ideal-ammeter':
+      return Object.keys(parameters).length === 0 ? { ...branch, kind: 'dc-voltage-source', voltageVolts: 0 } : undefined;
   }
 }
 

@@ -20,10 +20,11 @@ interface ModelDescription extends VersionRef {
 }
 
 export type OperatingPointModel = ModelDescription & (
-  | { readonly kind: 'resistor'; readonly resistanceOhms: ParameterRange }
+  | { readonly kind: 'resistor'; readonly resistanceOhms: ParameterRange; readonly powerRating?: { readonly watts: number; readonly condition: string; readonly source: string } }
   | { readonly kind: 'dc-voltage-source'; readonly voltageVolts: ParameterRange }
   | { readonly kind: 'generic-diode'; readonly junction: DiodeJunction }
   | { readonly kind: 'ideal-switch' }
+  | { readonly kind: 'ideal-ammeter' }
 );
 
 export interface OperatingPointCatalog {
@@ -36,6 +37,7 @@ const terminalOrder = {
   'dc-voltage-source': Object.freeze(['positive', 'negative'] as const),
   'generic-diode': Object.freeze(['anode', 'cathode'] as const),
   'ideal-switch': Object.freeze(['a', 'b'] as const),
+  'ideal-ammeter': Object.freeze(['red', 'black'] as const),
 };
 
 const models = [
@@ -44,6 +46,18 @@ const models = [
     resistanceOhms: Object.freeze({ min: 1, max: 1e9 }),
     provenance: 'Electronics Steps ideal linear resistor',
     limitations: 'Constant resistance. No physical power rating, temperature dependence or damage model.',
+  }),
+  Object.freeze({
+    id: 'mrs16-51r1', version: 1, kind: 'resistor', terminals: terminalOrder.resistor,
+    resistanceOhms: Object.freeze({ min: 51.1, max: 51.1 }),
+    powerRating: Object.freeze({ watts: 0.4, condition: 'P70; permitted film temperature must not be exceeded', source: 'Vishay BCcomponents MRS16/MRS25, document 28724, revision 2016-03-07, pages 1–2: https://www.vishay.com/docs/28724/mrs16m25.pdf' }),
+    provenance: 'Vishay MRS16 51.1 Ω nominal, ±1%, ±50 ppm/K',
+    limitations: 'Ideal nominal resistance; no tolerance, temperature or thermal damage simulation.',
+  }),
+  Object.freeze({
+    id: 'ideal-ammeter', version: 1, kind: 'ideal-ammeter', terminals: terminalOrder['ideal-ammeter'],
+    provenance: 'Electronics Steps ideal zero-burden ammeter',
+    limitations: 'Zero resistance and burden voltage; current is positive into red.',
   }),
   Object.freeze({
     id: 'ideal-vdc', version: 1, kind: 'dc-voltage-source', terminals: terminalOrder['dc-voltage-source'],
@@ -100,12 +114,15 @@ function modelProblem(model: OperatingPointModel): string | undefined {
   if (!hasText(model.provenance) || !hasText(model.limitations)) return 'Model provenance and limitations are required.';
   switch (model.kind) {
     case 'resistor':
-      return validRange(model.resistanceOhms) && model.resistanceOhms.min > 0 ? undefined : 'Resistance bounds must be finite, ordered and positive.';
+      if (!validRange(model.resistanceOhms) || model.resistanceOhms.min <= 0) return 'Resistance bounds must be finite, ordered and positive.';
+      if (model.powerRating && (!positiveFinite(model.powerRating.watts) || !hasText(model.powerRating.condition) || !hasText(model.powerRating.source))) return 'Power rating must have positive finite watts, condition and source.';
+      return undefined;
     case 'dc-voltage-source':
       return validRange(model.voltageVolts) ? undefined : 'Voltage bounds must be finite and ordered.';
     case 'generic-diode':
       return validDiode(model.junction) ? undefined : 'The diode junction requires finite, physically valid parameters.';
     case 'ideal-switch':
+    case 'ideal-ammeter':
       return undefined;
   }
 }

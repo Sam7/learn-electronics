@@ -16,11 +16,13 @@ export const definitions: PartDefinition[] = [
   { id: 'resistor', version: 1, model: { id: 'ideal-r', version: 1 }, terminals: ['a', 'b'], parameters: { resistanceOhms: { min: 1, max: 1e9 } } },
   { id: 'diode', version: 1, model: { id: 'generic-diode', version: 1 }, terminals: ['anode', 'cathode'], parameters: {} },
   { id: 'switch', version: 1, model: { id: 'ideal-switch', version: 1 }, terminals: ['a', 'b'], parameters: { closed: { min: 0, max: 1 } } },
+  { id: 'ammeter', version: 1, model: { id: 'ideal-ammeter', version: 1 }, terminals: ['red', 'black'], parameters: {} },
+  { id: 'rated-resistor', version: 1, model: { id: 'mrs16-51r1', version: 1 }, terminals: ['a', 'b'], parameters: { resistanceOhms: { min: 51.1, max: 51.1 } } },
 ];
-export type PartKind = 'battery' | 'resistor' | 'diode' | 'switch';
+export type PartKind = 'battery' | 'resistor' | 'diode' | 'switch' | 'ammeter' | 'rated-resistor';
 export function part(kind: PartKind, id: string, first: string, second: string): PartPlacement {
   const definition = definitions.find(item => item.id === kind)!;
-  const values: Record<PartKind, Record<string, number>> = { battery: { voltageVolts: 5 }, resistor: { resistanceOhms: 1000 }, diode: {}, switch: { closed: 0 } };
+  const values: Record<PartKind, Record<string, number>> = { battery: { voltageVolts: 5 }, resistor: { resistanceOhms: 1000 }, diode: {}, switch: { closed: 0 }, ammeter: {}, 'rated-resistor': { resistanceOhms: 51.1 } };
   return { id, definition: { id: kind, version: 1 }, terminals: { [definition.terminals[0]!]: first, [definition.terminals[1]!]: second }, parameters: values[kind] };
 }
 function required<T>(result: Result<T>): T { if (!result.ok) throw new Error(result.error.message); return result.value; }

@@ -11,7 +11,7 @@ const board: BoardSnapshot = {
   parts: [{ id: 'battery-1', definition: { id: 'battery', version: 1 }, terminals: { negative: 'A3', positive: 'A1' }, parameters: { voltageVolts: 5 } }], jumpers: [], reference: null,
 };
 const yes = () => true;
-const render = () => renderToStaticMarkup(<Workbench board={board} message="Choose a reference hole before running." readings={null} running={false} canUndo={false} onUndo={() => {}} onRun={() => {}} onReference={yes} onPlace={() => null} onWire={yes} onDeletePart={yes} onDeleteWire={yes} onRotate={yes} onSwitch={yes} />);
+const render = () => renderToStaticMarkup(<Workbench board={board} message="Choose a reference hole before running." runResult={null} ratings={[]} running={false} canUndo={false} onUndo={() => {}} onRun={() => {}} onReference={yes} onPlace={() => null} onWire={yes} onDeletePart={yes} onDeleteWire={yes} onRotate={yes} onSwitch={yes} />);
 
 it('prompts for a reference and hides simulator currents before a run', () => {
   const markup = render();

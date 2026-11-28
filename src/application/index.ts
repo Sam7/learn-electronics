@@ -1,19 +1,13 @@
 import type { PreparedOperatingPoint } from '../domain/circuit';
+import type { OperatingPointReadings } from './measurement';
+export { assessResistorRatings, voltageBetween } from './measurement';
+export type { AcceptedRun, OperatingPointReadings, ResistorRatingAssessment } from './measurement';
 
 export interface SimulationRequest {
   readonly circuit: PreparedOperatingPoint;
   readonly requestId: string;
   readonly revision: number;
   readonly scenario: string;
-}
-export interface OperatingPointReadings {
-  readonly engineRevision: string;
-  readonly catalogRevision: string;
-  /** Projected net potentials in volts relative to the selected reference. */
-  readonly voltages: Readonly<Record<string, number>>;
-  /** Amperes entering each part's first named terminal. Switches are unavailable. */
-  readonly currents: Readonly<Record<string, number>>;
-  readonly unavailableCurrents: readonly string[];
 }
 export type SimulationOutcome =
   | { readonly status: 'succeeded'; readonly requestId: string; readonly revision: number; readonly scenario: string; readonly value: OperatingPointReadings }
