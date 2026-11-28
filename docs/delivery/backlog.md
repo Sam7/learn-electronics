@@ -1,6 +1,6 @@
 # Delivery backlog
 
-Ordered, dependency-aware. Only implement unblocked tasks, one reviewed task at a time by default. E-002 and E-004 research can parallelize after E-001; E-003 uses findings of both (or draft E-003 early and finalize only after E-004). Prioritize uncertainty reduction and one excellent vertical slice. No bulk lesson authoring until stage quality validated.
+Ordered, dependency-aware. Implement unblocked tasks as reviewed vertical slices. E-002 and E-004 research can parallelize after E-001; E-003 uses findings of both. Prioritize uncertainty reduction and one excellent vertical slice. No bulk lesson authoring until stage quality validated.
 
 | ID | Task | Depends on | Acceptance evidence |
 |---|---|---|---|
@@ -21,4 +21,4 @@ Ordered, dependency-aware. Only implement unblocked tasks, one reviewed task at 
 | E-015 | Release validation | E-011 (MVP); E-014 (full) | Browser/tablet matrix, accessibility, performance, persistence/recovery, licenses, curriculum and physics sign-off, deployment decision. |
 | E-016 | Harness calibration | First five completed tasks | Review token/cost/time where available, review findings and defect escapes; remove low-value rules, add only evidenced guards; document changes. |
 
-E-001 should not begin implementation of physics or curriculum. E-002 spike code may be disposable and must be explicitly identified. Human decision points: approve domain and curriculum revisions before feature implementation, any solver change, major scope expansion, release. Update progress as evidence is collected, never tick off aspirational work.
+E-001 should not begin implementation of physics or curriculum. E-002 spike code may be disposable and must be explicitly identified. The accepted ngspice direction and E-003/E-004 product decisions authorize implementation. Escalate only a genuinely material scope change, an unresolved accuracy trade-off, or a release decision beyond that standing authorization. Update progress as evidence is collected, never tick off aspirational work.

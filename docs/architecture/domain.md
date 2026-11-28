@@ -1,6 +1,6 @@
-# Domain design — E-003 proposal
+# Domain design contract
 
-**Status: accepted for implementation by the user on 2026-11-28; APIs below remain unimplemented.** The design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
+**Status: accepted; the E-005 circuit board/compiler and E-006 DC preparation slice are implemented.** Learning runtime, assessment and broader analysis APIs remain future work. This design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
 
 ## Contexts and language
 
@@ -33,7 +33,7 @@ Voltage is `V(red) − V(black)`; current is positive **into the named terminal*
 
 A run has typed success or failure; a successful run can identify a requested observation as unavailable with a reason. A numeric zero, unrequested observation, undefined reference, unsupported quantity, failed run and stale evidence are distinct. Retain model and engine revisions, analysis, request identity, scenario and session revision. The application accepts a result only if its request, scenario, active purpose and current session revision still match; undo and restoration create a new revision even when board contents match an earlier one.
 
-E-002 observed an aborted solve returning the prior 511-point RC trace. A same-shape stale response was not tested; matching shape alone would not prove freshness. A new request ID stamped on returned vectors is insufficient. The adapter must classify fatal diagnostics and establish that raw data belongs to the current solve before mapping it; E-006 must test same-shape stale output and prove a reset or isolation strategy if the wrapper cannot supply that guarantee. Map only expected finite vectors with verified signs and shapes. For the reverse diode spike, the feed-oriented sense current maps to negative current into the anode; orient the sense source at the named terminal or transform sign with an explicit mapping. The raw device vector differed from loop current, so each extraction rule needs evidence.
+E-002 observed an aborted solve returning the prior 511-point RC trace. E-006 verifies same-shape stale rejection using a per-run title token, validates expected finite vectors and replaces a failed worker before recovery. For diode current, the zero-volt sense source is oriented at the named anode. The raw device vector differed from loop current, so each extraction rule needs evidence. Cancellation and worker lifecycle are owned by the adapter; the application rejects mismatched request, scenario or board revision.
 
 ## Learning and persistence
 
@@ -80,4 +80,4 @@ await assessAttempt({ attempt, submission: session.captureBoard(), selectedRoles
 | High-side or low-side button with a designated LED | Accept either if both scenarios and rating criteria pass; bypass, wrong role, open active state, stale/undefined evidence fail. |
 | RC alternate and digital gate | Later transient work pins initial conditions and time origin, checks multiple samples and permits equivalent RC pairs. Logic uses solved voltage ranges under load and all input rows; settled DC alone cannot prove retention or edge behavior. |
 
-The initial slice is board connectivity and preparation with explicit reference and diagnostics, followed by a verified DC solver adapter. A topology-only draft plus analysis preparation supports diagnostics without exposing unverified numbers. Reference-based partial solving would permit more experiments but requires additional semantics and evidence; it is deferred. These choices require independent review and acceptance before feature implementation.
+The implemented initial slice is board connectivity and DC preparation with explicit reference and diagnostics, followed by a real ngspice adapter. Reference-based partial solving would permit more experiments but requires additional semantics and evidence; it is deferred. See the delivery [progress tracker](../delivery/progress.md) for implementation evidence.

@@ -1,6 +1,6 @@
 # Progress tracker
 
-Last updated: 2026-11-28. The repository is a seed with E-001 independently reviewed and completed; the starter UI and checks remain scaffolding. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
+Last updated: 2026-11-29. E-001 through E-006 are completed and independently reviewed. The UI, learning runtime and curriculum remain future tasks. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
 
 | Task | Status | Evidence / next action |
 |---|---|---|
@@ -9,8 +9,8 @@ Last updated: 2026-11-28. The repository is a seed with E-001 independently revi
 | E-004 | DONE | [Receipt](receipts/E-004.md): revised prerequisite map and MVP, gate rubric, six sample fixture contracts and signed-current fixture; independent PASS_WITH_NOTES after one repair. Proposed content awaits product acceptance and later model/usability validation. |
 | E-003 | DONE | [Receipt](receipts/E-003.md): reviewed domain/simulation/ADR proposal accepted by the user on 2026-11-28; implementation authorized. |
 | E-005 | DONE | [Receipt](receipts/E-005.md): immutable physical board, trusted versioned save/restore, union-find connectivity and ordered element compiler; 13 circuit tests; independent PASS_WITH_NOTES after one repair. |
-| E-006 | IN_PROGRESS | Build the typed ngspice worker adapter and real browser contract on E-005 output. Resolve stale-vector freshness, model-specific reference/switch/source diagnostics, revisions/cancellation and extraction signs. LGPL use is authorized for development; release notices/source and unresolved model redistribution remain release gates. |
-| E-007 | TODO | Await simulation. |
+| E-006 | DONE | [Receipt](receipts/E-006.md): validated DC model catalog/projection, typed simulator session and real ngspice worker; 45 unit tests, Chromium 149 and WebKit 26.5 pass; CI real-solver test added; independent PASS_WITH_NOTES after one prototype-key repair. Learner-facing UI, Safari/iPadOS and production redistribution remain unverified/gated. |
+| E-007 | TODO | Ready: E-005 circuit editing primitives and E-006 DC simulation are complete; build the reusable interactive SVG workbench. |
 | E-008 | TODO | Await workbench. |
 | E-009 | TODO | Await contracts and workbench. |
 | E-010 | TODO | Await learning runtime. |
@@ -23,9 +23,9 @@ Last updated: 2026-11-28. The repository is a seed with E-001 independently revi
 
 ## Current uncertainties
 
-- EEcircuit wrapper runtime, actual data vectors, WASM packaging and iPad Safari support not verified.
-- Domain contract and stage map are proposals; explicit review tasks exist.
-- Dependency lockfile and OpenCode runtime verification are E-001.
-- No actual model files selected or license-audited.
+- Desktop Safari, iPadOS Safari, target-device performance and memory remain unverified.
+- The E-006 worker supports DC operating points only and is not wired into the learner-facing UI.
+- Release compliance for the tested wrapper binary, exact corresponding source/build inputs and embedded model redistribution remains unverified; development use is authorized.
+- Learning runtime, workbench, curriculum implementation and release validation remain ahead in the backlog.
 
 See [backlog](backlog.md), [receipt template](receipt-template.md). Do not mark DONE without actual independent review and evidence; AWAITING_REVIEW is valid when blocked on reviewer.

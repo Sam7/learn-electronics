@@ -1,6 +1,10 @@
 export { CircuitBoard } from './board';
 export { inspectConnectivity } from './connectivity';
 export { compileCircuit, equivalentCircuits } from './compiler';
+export { operatingPointCatalog } from './operating-point-models';
+export { prepareOperatingPoint } from './operating-point';
 export type { BoardLayout, BoardSnapshot, CircuitError, Jumper, PartDefinition, PartPlacement, Result, SavedBoard, VersionRef } from './types';
 export type { BoardConnectivity, Net } from './connectivity';
 export type { CircuitElement, CompiledCircuit } from './compiler';
+export type { DiodeJunction, OperatingPointCatalog, OperatingPointModel } from './operating-point-models';
+export type { OperatingPointElement, OperatingPointError, OperatingPointErrorCode, OperatingPointPreparation, PreparedOperatingPoint, PreparedSwitch, PreparedTerminal } from './operating-point';

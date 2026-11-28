@@ -1,4 +1,5 @@
 import type { BoardSnapshot } from './types';
+import { NetGroups } from './net-groups';
 
 export interface Net { readonly id: string; readonly holes: readonly string[] }
 export interface BoardConnectivity {
@@ -11,25 +12,15 @@ export interface BoardConnectivity {
 
 /** Derives permanent board nets from a validated snapshot; does not solve a circuit. */
 export function inspectConnectivity(snapshot: BoardSnapshot): BoardConnectivity {
-  const parent = new Map(snapshot.layout.holes.map((hole) => [hole, hole]));
-  const root = (hole: string): string => {
-    const next = parent.get(hole);
-    if (next === undefined) throw new Error(`Unknown hole ${hole}`);
-    if (next === hole) return hole;
-    const result = root(next); parent.set(hole, result); return result;
-  };
-  const union = (a: string, b: string) => {
-    const left = root(a), right = root(b);
-    if (left !== right) parent.set(left < right ? right : left, left < right ? left : right);
-  };
+  const connectivity = new NetGroups(snapshot.layout.holes);
   for (const group of snapshot.layout.conductiveGroups) {
     const first = group[0];
-    if (first !== undefined) for (const hole of group.slice(1)) union(first, hole);
+    if (first !== undefined) for (const hole of group.slice(1)) connectivity.join(first, hole);
   }
-  for (const jumper of snapshot.jumpers) union(jumper.from, jumper.to);
+  for (const jumper of snapshot.jumpers) connectivity.join(jumper.from, jumper.to);
   const groups = new Map<string, string[]>();
   for (const hole of [...snapshot.layout.holes].sort()) {
-    const id = root(hole);
+    const id = connectivity.representative(hole);
     const group = groups.get(id) ?? [];
     group.push(hole); groups.set(id, group);
   }

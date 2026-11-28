@@ -2,13 +2,13 @@
 
 A browser-based learning laboratory that takes a learner from zero electronics knowledge to independent circuit design and digital computation. **Simplify the learning experience, not the physics.**
 
-Status: repository seed, 2026-11-28. The React shell is deliberately non-functional as a simulator. No production circuit domain, solver adapter or approved curriculum exists yet. The first milestone is discovery and risk retirement, not generating 105 screens.
+Status: E-006 complete, 2026-11-29. The circuit domain models immutable boards, physical connectivity and DC operating-point preparation. A pinned ngspice worker adapter passes real Chromium and WebKit tests. The React shell, workbench, learning runtime and curriculum remain scaffolding. Redistribution of the tested engine package and embedded model cards remains a release gate; it does not block local development.
 
 ## Start here
 
 - [AGENTS.md](AGENTS.md) — concise operating contract for any coding agent.
 - [Documentation map](docs/README.md) — navigate the repository by intent.
-- [Architecture](docs/architecture/overview.md) — proposed boundaries and dependencies.
+- [Architecture](docs/architecture/overview.md) — accepted boundaries and current implementation.
 - [Backlog](docs/delivery/backlog.md) — ordered tasks, dependencies and acceptance criteria.
 - [Progress](docs/delivery/progress.md) — actual state, not aspirational checkmarks.
 - [First OpenCode prompt](START-HERE.md) — launch the first milestone.
@@ -27,5 +27,5 @@ npm run check
 
 OpenCode: run `opencode` from the root, select a model available to you, then paste the prompt from START-HERE.md. Agent definitions target the documented OpenCode V2 format. Model assignments are deliberately provider-neutral; configure actual IDs locally as described in [agent setup](docs/engineering/opencode.md).
 
-The code in `src/` is only an honest starter shell. The documents are specifications, proposals and research, not completed features. All examples are design samples unless explicitly marked as tested. No third-party component assets or device models are bundled.
+The code in `src/` is an early product foundation, not a complete learning laboratory. Read [progress](docs/delivery/progress.md) and task receipts for implemented and independently reviewed behavior. Examples remain design samples unless explicitly marked as tested. No third-party component assets are bundled.
 # learn-electronics

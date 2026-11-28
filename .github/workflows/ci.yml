@@ -11,3 +11,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - run: npm run check
+      - name: Install Chromium for real solver integration
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:solver

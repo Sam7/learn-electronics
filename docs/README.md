@@ -10,7 +10,7 @@ Read the overview first, then only documents that answer the task's questions. T
 | Why this agent harness? | [Research synthesis](research/agent-harness.md) |
 | Which decisions are accepted? | [ADR index](decisions/README.md) |
 | How are modules allowed to depend on each other? | [Architecture overview](architecture/overview.md) |
-| What is the electrical and learning language? | [Domain design proposal](architecture/domain.md) |
+| What is the electrical and learning language? | [Domain design](architecture/domain.md) |
 | How are netlists, results and models handled? | [Simulation contract](architecture/simulation.md) |
 | What reusable modules/components already exist? | [Catalog](architecture/catalog.md) |
 | How is curriculum authored? | [Pedagogy](curriculum/pedagogy.md) |
