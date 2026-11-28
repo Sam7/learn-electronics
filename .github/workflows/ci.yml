@@ -15,3 +15,4 @@ jobs:
         run: npx playwright install --with-deps chromium
       - run: npm run test:solver
       - run: npm run test:workbench
+      - run: npm run test:learning

@@ -2,7 +2,7 @@
 
 A restrained 2D visual lab, centered on the circuit. Left or top: lesson objective, compact explanation, prediction input and hints. Center: reusable SVG workbench with breadboard, power supply and components. Right or bottom: instruments, run/reset, observations and actionable assessment feedback. On tablet stack panels and keep board zoomable; no hover-only actions.
 
-E-007 implements the first editor slice: a versioned ten-column breadboard, named-hole parts and wires, select/rotate/delete/undo, physical X-ray, explicit reference and a real DC run panel. E-008 adds signed red/black voltage probes, an explicitly inserted ideal ammeter, and solver-derived component power comparison where the catalog has a documented rating. The LED-shaped part uses the generic diode teaching model and does not simulate light. Prediction, lessons and assessment remain later work.
+E-007 implements the first editor slice: a versioned ten-column breadboard, named-hole parts and wires, select/rotate/delete/undo, physical X-ray, explicit reference and a real DC run panel. E-008 adds signed red/black voltage probes, an explicitly inserted ideal ammeter, and solver-derived component power comparison where the catalog has a documented rating. E-009 adds an ordered lesson renderer beside the board, a read-only fault circuit for prediction/diagnosis, and a separate editable transfer circuit whose open/closed behavior is checked with ngspice. The LED-shaped part uses the generic diode teaching model and does not simulate light. The complete Stage 1 sequence remains future work.
 
 ```
 +----------------------------------------------------------+

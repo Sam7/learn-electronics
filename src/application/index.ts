@@ -1,18 +1,8 @@
-import type { PreparedOperatingPoint } from '../domain/circuit';
-import type { OperatingPointReadings } from './measurement';
+import type { SimulationOutcome, SimulationRequest, Simulator } from './port';
+export type { SimulationOutcome, SimulationRequest, Simulator } from './port';
 export { assessResistorRatings, voltageBetween } from './measurement';
 export type { AcceptedRun, OperatingPointReadings, ResistorRatingAssessment } from './measurement';
-
-export interface SimulationRequest {
-  readonly circuit: PreparedOperatingPoint;
-  readonly requestId: string;
-  readonly revision: number;
-  readonly scenario: string;
-}
-export type SimulationOutcome =
-  | { readonly status: 'succeeded'; readonly requestId: string; readonly revision: number; readonly scenario: string; readonly value: OperatingPointReadings }
-  | { readonly status: 'failed'; readonly requestId: string; readonly revision: number; readonly scenario: string; readonly error: { readonly code: string; readonly message: string } };
-export interface Simulator { solve(request: SimulationRequest, signal?: AbortSignal): Promise<SimulationOutcome> }
+export { assessScenarios } from './learning';
 
 /** The application must call this before publishing an asynchronous result. */
 export function isCurrentSimulation(outcome: SimulationOutcome, current: Pick<SimulationRequest, 'requestId' | 'revision' | 'scenario'>): boolean {

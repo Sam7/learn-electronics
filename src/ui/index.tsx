@@ -4,11 +4,13 @@ import type { BoardSnapshot, PartPlacement } from '../domain/circuit';
 import { voltageBetween } from '../application';
 import type { AcceptedRun, ResistorRatingAssessment } from '../application';
 import './styles.css';
+export { LessonStep } from './lesson';
 
 type Kind = 'battery' | 'resistor' | 'diode' | 'switch' | 'ammeter' | 'rated-resistor';
 type Tool = Kind | 'wire' | 'reference' | 'select' | 'voltage';
 interface WorkbenchProps {
   board: BoardSnapshot; message: string; runResult: AcceptedRun | null; ratings: readonly ResistorRatingAssessment[]; running: boolean; canUndo: boolean;
+  readOnly?: boolean;
   onUndo(): void; onRun(): void; onReference(hole: string): boolean;
   onPlace(kind: Kind, first: string, second: string): string | null; onWire(first: string, second: string): boolean;
   onDeletePart(id: string): boolean; onDeleteWire(first: string, second: string): boolean;
@@ -52,11 +54,11 @@ export function Workbench(props: WorkbenchProps) {
   };
   return <main className="shell">
     <header><p className="eyebrow">ELECTRONICS STEPS / WORKBENCH</p><h1>Explore a switched circuit</h1><p>Choose a reference, run the circuit, then change it and run again.</p></header>
-    <section className="tools" aria-label="Workbench tools"><strong>Place a part</strong>
+    {!props.readOnly && <><section className="tools" aria-label="Workbench tools"><strong>Place a part</strong>
       {(Object.keys(labels) as Kind[]).map(kind => <button key={kind} aria-pressed={tool === kind} onClick={() => changeTool(kind)}>{labels[kind]}</button>)}
       <button aria-pressed={tool === 'wire'} onClick={() => changeTool('wire')}>Wire</button><button aria-pressed={tool === 'voltage'} onClick={() => changeTool('voltage')}>Voltage probes</button><button aria-pressed={tool === 'reference'} onClick={() => changeTool('reference')}>Choose reference</button><button aria-pressed={tool === 'select'} onClick={() => changeTool('select')}>Select</button>
     </section>
-    <p className="instruction">{tool === 'reference' ? 'Choose any hole as the reference.' : tool === 'select' ? 'Select a part from the list or one of its holes.' : tool === 'voltage' ? (first ? `Red probe: ${first}. Choose the black probe hole.` : 'Choose the red probe hole, then the black probe hole.') : tool === 'ammeter' ? (first ? `Red terminal: ${first}. Choose the black terminal hole.` : 'Choose the red terminal hole, then the black terminal hole in a circuit break.') : first ? `First hole: ${first}. Choose the second hole.` : `Choose the first hole for ${tool === 'wire' ? 'the wire' : labels[tool]}.`}</p>
+    <p className="instruction">{tool === 'reference' ? 'Choose any hole as the reference.' : tool === 'select' ? 'Select a part from the list or one of its holes.' : tool === 'voltage' ? (first ? `Red probe: ${first}. Choose the black probe hole.` : 'Choose the red probe hole, then the black probe hole.') : tool === 'ammeter' ? (first ? `Red terminal: ${first}. Choose the black terminal hole.` : 'Choose the red terminal hole, then the black terminal hole in a circuit break.') : first ? `First hole: ${first}. Choose the second hole.` : `Choose the first hole for ${tool === 'wire' ? 'the wire' : labels[tool]}.`}</p></>}
     <div className="workspace"><section className="board-panel" aria-label="Breadboard"><div className="board-scroll"><div className="board" style={{ aspectRatio: '640 / 465' }}>
       <svg viewBox="0 0 640 465" aria-hidden="true">
         <rect x="5" y="5" width="630" height="455" rx="20" fill="#f2eee4" stroke="#a9a69c" />
@@ -70,11 +72,12 @@ export function Workbench(props: WorkbenchProps) {
           {(item.definition.id === 'battery' || item.definition.id === 'diode' || item.definition.id === 'ammeter') && <><text x={a.x} y={a.y - 15} textAnchor="middle" fontSize="10">{item.definition.id === 'battery' ? '+' : item.definition.id === 'ammeter' ? 'red' : 'anode'}</text><text x={b.x} y={b.y - 15} textAnchor="middle" fontSize="10">{item.definition.id === 'battery' ? '−' : item.definition.id === 'ammeter' ? 'black' : 'cathode'}</text></>}
         </g>; })}
       </svg>
-      {board.layout.holes.map(name => { const p = point(name); const occupant = board.parts.flatMap(part => orderedTerminals(part).map(([terminal, position]) => ({ part, terminal, position }))).find(item => item.position === name); const wire = board.jumpers.some(item => item.from === name || item.to === name); const occupied = !!occupant || wire; const description = occupant ? `, ${occupant.part.id}, ${occupant.terminal}` : wire ? ', wire endpoint' : ', empty'; return <button key={name} className={`hole ${occupied ? 'occupied' : ''} ${board.reference === name ? 'reference' : ''} ${first === name ? 'pending' : ''}`} style={{ left: `${p.x / 640 * 100}%`, top: `${p.y / 465 * 100}%` }} aria-label={`Hole ${name}${description}${board.reference === name ? ', reference' : ''}`} title={`${name}${occupied ? ' occupied' : ''}${board.reference === name ? ' reference' : ''}`} onClick={() => hole(name)} />; })}
+      {board.layout.holes.map(name => { const p = point(name); const occupant = board.parts.flatMap(part => orderedTerminals(part).map(([terminal, position]) => ({ part, terminal, position }))).find(item => item.position === name); const wire = board.jumpers.some(item => item.from === name || item.to === name); const occupied = !!occupant || wire; const description = occupant ? `, ${occupant.part.id}, ${occupant.terminal}` : wire ? ', wire endpoint' : ', empty'; return <button key={name} disabled={props.readOnly} className={`hole ${occupied ? 'occupied' : ''} ${board.reference === name ? 'reference' : ''} ${first === name ? 'pending' : ''}`} style={{ left: `${p.x / 640 * 100}%`, top: `${p.y / 465 * 100}%` }} aria-label={`Hole ${name}${description}${board.reference === name ? ', reference' : ''}`} title={`${name}${occupied ? ' occupied' : ''}${board.reference === name ? ' reference' : ''}`} onClick={() => hole(name)} />; })}
     </div></div>
     {xray && <p>Physical connections shown: split rails and centre trench. Switch contacts do not join strips in this view.</p>}
     {xray && first && <p>Connected to {first}: {connectivity.nets.find(net => net.id === connectivity.holeNet(first))?.holes.join(', ')}</p>}
-    </section><aside aria-label="Controls and results"><h2>Parts on board</h2><ul className="parts">{board.parts.map(item => <li key={item.id}><button aria-pressed={item.id === selected} onClick={() => { setSelected(item.id); setTool('select'); setFirst(null); }}>{labels[item.definition.id as Kind]} ({item.id}) {orderedTerminals(item).map(([terminal, position]) => <span key={terminal}>{terminal}: {position}{terminal === 'positive' ? ' (+)' : terminal === 'negative' ? ' (−)' : ''} </span>)}</button>{item.definition.id === 'switch' && <button onClick={() => props.onSwitch(item.id, !item.parameters.closed)}>{item.parameters.closed ? 'Open switch' : 'Close switch'}</button>}</li>)}</ul>
+    {props.readOnly && <p>Connections: {board.parts.map(item => `${labels[item.definition.id as Kind]} ${item.id}, ${orderedTerminals(item).map(([terminal, hole]) => `${terminal} ${hole}`).join(', ')}`).join('; ')}. Wires: {board.jumpers.map(wire => `${wire.from} to ${wire.to}`).join('; ')}.</p>}
+    </section>{!props.readOnly && <aside aria-label="Controls and results"><h2>Parts on board</h2><ul className="parts">{board.parts.map(item => <li key={item.id}><button aria-pressed={item.id === selected} onClick={() => { setSelected(item.id); setTool('select'); setFirst(null); }}>{labels[item.definition.id as Kind]} ({item.id}) {orderedTerminals(item).map(([terminal, position]) => <span key={terminal}>{terminal}: {position}{terminal === 'positive' ? ' (+)' : terminal === 'negative' ? ' (−)' : ''} </span>)}</button>{item.definition.id === 'switch' && <button onClick={() => props.onSwitch(item.id, !item.parameters.closed)}>{item.parameters.closed ? 'Open switch' : 'Close switch'}</button>}</li>)}</ul>
       <div className="actions"><button disabled={!chosen} onClick={rotate}>Rotate selected</button><button disabled={!chosen} onClick={() => { if (chosen && props.onDeletePart(chosen.id)) setSelected(null); }}>Delete selected</button></div>
       {board.jumpers.map(wire => <button key={`${wire.from}-${wire.to}`} onClick={() => props.onDeleteWire(wire.from, wire.to)}>Delete wire {wire.from}–{wire.to}</button>)}
       <p>LED shape uses a generic diode teaching model. It has no optical or brightness simulation and is not manufacturer-calibrated.</p>
@@ -83,6 +86,6 @@ export function Workbench(props: WorkbenchProps) {
       <p>Reference: {board.reference ?? 'not chosen'}</p><p role="status">{props.message}</p>
       {probes && <p>Voltage probes: red {probes.red}, black {probes.black}: {props.runResult ? (() => { const v = voltageBetween(props.runResult!, probes.red, probes.black); return v.ok ? `${Number(v.volts.toPrecision(5))} V` : 'unavailable (probe net not solved)'; })() : 'run simulation to measure'}</p>}
       {props.runResult && <><section aria-label="Simulator currents"><h2>Simulator currents</h2><p>Signed current into the first named terminal:</p><ul>{Object.entries(props.runResult.readings.currents).map(([id, amps]) => <li key={id}>{board.parts.find(item => item.id === id)?.definition.id === 'ammeter' ? 'Ammeter current' : 'Simulator current'}: {id}: {Number((amps * 1000).toPrecision(5))} mA</li>)}{props.runResult.readings.unavailableCurrents.map(id => <li key={id}>Simulator current: {id}: unavailable (ideal switch)</li>)}</ul></section><section aria-label="Power ratings"><h2>Power ratings</h2>{props.ratings.map(rating => <p key={rating.partId}>{rating.partId}: {rating.status === 'within' || rating.status === 'above' ? `${Number(rating.watts.toPrecision(5))} W, ${rating.status} ${rating.limitWatts} W (${rating.condition}). Nominal ideal model; not a thermal damage prediction.` : rating.status === 'unrated' ? 'unrated' : 'power rating unavailable'}</p>)}</section></>}
-    </aside></div>
+    </aside>}</div>
   </main>;
 }

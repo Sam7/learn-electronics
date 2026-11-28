@@ -1,6 +1,6 @@
 # Domain design contract
 
-**Status: accepted; the E-005 circuit board/compiler, E-006 DC preparation and E-008 measurement/rating slice are implemented.** Learning runtime, assessment and broader analysis APIs remain future work. This design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
+**Status: accepted; the E-005 circuit board/compiler, E-006 DC preparation, E-008 measurement/rating and E-009 learning runtime slices are implemented.** The initial runtime includes behavior-based DC assertions and versioned stage evidence; broader curriculum and analysis APIs remain future work. This design incorporates the [E-002 solver observations](../research/ngspice-wasm-spike.md) and [E-004 curriculum review](../curriculum/review.md). It preserves physically possible mistakes for teaching while requiring evidence before an electrical result can pass an assessment.
 
 ## Contexts and language
 

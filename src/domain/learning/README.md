@@ -1,3 +1,3 @@
 # domain/learning
 
-Reserved module boundary. No production implementation yet. Follow the approved decisions from E-003 and the [architecture overview](../../../docs/architecture/overview.md). Implement only as needed for the first vertical slice.
+Owns versioned lesson, stage and learner-progress contracts plus gates for instruction, prediction, observation, diagnosis and repair. `evaluateGate` keeps later lesson content locked until required evidence is present; `evaluateStage` requires distinct, increasing fault, repair and transfer revisions, with transfer evidence tied to the current board revision. The E-009 rehearsal reuses the repair assertion thresholds for transfer. Broader stage sequencing and curricula remain future work. See the [architecture overview](../../../docs/architecture/overview.md).

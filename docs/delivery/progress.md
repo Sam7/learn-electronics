@@ -1,6 +1,6 @@
 # Progress tracker
 
-Last updated: 2026-11-29. E-001 through E-008 are completed and independently reviewed. E-009 is ready to start. The learning runtime and curriculum remain future tasks. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
+Last updated: 2026-11-29. E-001 through E-009 are completed and independently reviewed; remaining curriculum tasks are future work. Status values: TODO, IN_PROGRESS, BLOCKED, AWAITING_REVIEW, DONE. Update task row and link evidence receipt on completion.
 
 | Task | Status | Evidence / next action |
 |---|---|---|
@@ -12,8 +12,8 @@ Last updated: 2026-11-29. E-001 through E-008 are completed and independently re
 | E-006 | DONE | [Receipt](receipts/E-006.md): validated DC model catalog/projection, typed simulator session and real ngspice worker; 45 unit tests, Chromium 149 and WebKit 26.5 pass; CI real-solver test added; independent PASS_WITH_NOTES after one prototype-key repair. Learner-facing UI, Safari/iPadOS and production redistribution remain unverified/gated. |
 | E-007 | DONE | [Receipt](receipts/E-007.md): reusable breadboard editor, actual DC run, responsive keyboard/touch and production Playwright smoke; Chromium and WebKit passed; independent PASS_WITH_NOTES after one repair round. |
 | E-008 | DONE | [Receipt](receipts/E-008.md): signed voltage probes, series ideal ammeter, invalid-mode guidance and catalog-driven conditional resistor power feedback; 50 tests, Chromium 149 and WebKit 26.5 keyboard/touch probes pass; independent PASS_WITH_NOTES after one repair round. |
-| E-009 | TODO | Ready: implement learning runtime, scenarios, assessment and progress. |
-| E-010 | TODO | Await learning runtime. |
+| E-009 | DONE | [Receipt](receipts/E-009.md): declarative lesson runtime, real-solver scenario assessment, versioned progress and a separate repair/transfer rehearsal; 61 unit tests, Chromium/WebKit learning probes and Chromium workbench probe pass; independent PASS_WITH_NOTES after two repair rounds. |
+| E-010 | TODO | Ready: author and validate the complete first stage. |
 | E-011 | TODO | Await first-stage validation. |
 | E-012 | TODO | Await core curriculum. |
 | E-013 | TODO | Await transient. |
@@ -26,7 +26,8 @@ Last updated: 2026-11-29. E-001 through E-008 are completed and independently re
 - Desktop Safari, iPadOS Safari, target-device performance and memory remain unverified.
 - The E-006 worker supports DC operating points only and is wired into the E-007/E-008 workbench; probes and an ideal zero-burden ammeter are implemented. The ammeter has no burden model; transient analysis remains future work.
 - Power-rating feedback covers only the documented MRS16 model at P70, based on nominal solver power; it does not simulate resistance tolerance, heat flow, temperature rise or damage.
+- E-009 is a narrow runtime slice: transfer assertions reuse repair thresholds, the read-only text alternative does not state switch position, and the one-scenario observation lesson still says “both scenarios.” Full Stage 1 and broader curriculum remain future work.
 - Release compliance for the tested wrapper binary, exact corresponding source/build inputs and embedded model redistribution remains unverified; development use is authorized.
-- Learning runtime, curriculum implementation and release validation remain ahead in the backlog.
+- Broader curriculum and release validation remain ahead in the backlog.
 
 See [backlog](backlog.md), [receipt template](receipt-template.md). Do not mark DONE without actual independent review and evidence; AWAITING_REVIEW is valid when blocked on reviewer.

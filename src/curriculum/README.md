@@ -1,3 +1,3 @@
 # curriculum
 
-Reserved module boundary. No production implementation yet. Follow the approved decisions from E-003 and the [architecture overview](../../docs/architecture/overview.md). Implement only as needed for the first vertical slice.
+Owns lesson data and saved physical-board fixtures. E-009 provides one observation-only lesson and one bypassed-switch repair rehearsal with a separate transfer board, declared scenario edits and typed current assertions. The fixtures are curriculum data; assessment and solver execution stay in domain/application boundaries. The complete Stage 1 sequence remains future work. See the [architecture overview](../../docs/architecture/overview.md).
