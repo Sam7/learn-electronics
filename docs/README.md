@@ -22,6 +22,7 @@ Read the overview first, then only documents that answer the task's questions. T
 | How do we test? | [Test strategy](engineering/testing.md) |
 | What must a reviewer check? | [Review rubric](engineering/review.md) |
 | How to configure agents/models? | [OpenCode setup](engineering/opencode.md) |
+| How to delegate with Codex subagents? | [Codex subagent workflow](engineering/codex-agents.md) |
 | How are checks and metrics used? | [Quality gates](engineering/quality.md) |
 | What do we do next? | [Backlog](delivery/backlog.md), [progress](delivery/progress.md) |
 | What was actually verified in this seed? | [Seed verification](delivery/seed-verification.md) |

@@ -4,7 +4,7 @@ Last updated: 2026-11-28. Seed produced; no implementation task has been indepen
 
 | Task | Status | Evidence / next action |
 |---|---|---|
-| E-001 | TODO | Install and verify scaffold; review harness. |
+| E-001 | IN_PROGRESS | [Receipt](receipts/E-001.md): dependencies installed, lockfile committed, `npm run check` passed, OpenCode v2.1.4 profiles discovered, Codex subagent workflow documented, and architecture guard positive/negative fixtures verified. Awaiting independent re-review and any noted closure gaps. |
 | E-002 | TODO | Test real ngspice WASM. |
 | E-004 | TODO | Stress test curriculum. |
 | E-003 | TODO | Design domain after discovery. |
